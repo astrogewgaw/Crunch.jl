@@ -1,0 +1,7 @@
+name = "Crunch"
+uuid = "81a52635-4f21-4c01-b249-9ab4117a60c1"
+authors = ["Ujjwal Panda <ujjwalpanda97@gmail.com> and contributors"]
+version = "0.0.1"
+
+[compat]
+julia = "1.7"
