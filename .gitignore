@@ -1,1 +1,13 @@
-/Manifest.toml
+*.jl.cov
+*.jl.mem
+*.jl.*.cov
+
+deps/usr/
+deps/src/
+docs/site/
+docs/build/
+deps/deps.jl
+deps/build.log
+deps/downloads/
+
+Manifest.toml
