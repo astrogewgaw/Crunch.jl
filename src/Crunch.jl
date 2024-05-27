@@ -10,8 +10,8 @@ function crunch!(y, x, f)
     for k ∈ 1:n
         δₗ = k * f
         δₕ = δₗ + f
-        iₗ = floor(δₗ)
-        iₕ = min(floor(δₕ), N)
+        iₗ = floor(Int64, δₗ)
+        iₕ = min(floor(Int64, δₕ), N)
         wₗ = (iₗ + 1) - δₗ
         wₕ = δₕ - iₕ
         Σ = wₗ * x[iₗ]
@@ -25,9 +25,9 @@ end
 
 function crunch(x, f)
     N = size(x, 1)
+    f = (0 < f <= N) ? f : throw(@sprintf "f ∉ (0, %d]." N)
     n = fld(N, f)
-    y = zeros(eltype(x), n)
-    f = 0 <= f <= N ? f : throw(@sprintf "f ∉ [0, %d]." N)
+    y = zeros(eltype(x), Int64(n))
     crunch!(y, x, f)
     y
 end
