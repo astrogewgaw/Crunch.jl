@@ -1,7 +1,7 @@
 name = "Crunch"
 version = "0.0.1"
 uuid = "81a52635-4f21-4c01-b249-9ab4117a60c1"
-authors = ["Ujjwal Panda <ujjwalpanda97@gmail.com> and contributors"]
+authors = ["Ujjwal Panda <ujjwalpanda97@gmail.com>"]
 
 [deps]
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
