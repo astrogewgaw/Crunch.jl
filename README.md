@@ -19,7 +19,7 @@ i _{\mathrm{min}} = \lfloor \left(k \times f \right) \rfloor \\
 i _{\mathrm{max}} = \lfloor \left((k + 1) \times f \right) \rfloor
 $$
 
-Taking the floor of $i _{\mathrm{max}}$ is correct, since the input sample index $i$ covers the input coordinate range $(i, i + 1)$. We can calculate $n$ as $n = \lfloor \frac{N}{f} \rfloor$, but there is a caveat: when $f$ divides $N$, for the last output sample $k + 1 = n$, and we thus gave $i _{\mathrm{max}} = N$. **Thus, we explicitly enforce $i _{\mathrm{max}} < N$ in the code.**
+Taking the floor of $i _{\mathrm{max}}$ is correct, since the input sample index $i$ covers the input coordinate range $(i, i + 1)$. We can calculate $n$ as $n = \lfloor \frac{N}{f} \rfloor$, but there is a caveat: when $f$ divides $N$, for the last output sample $k + 1 = n$, and we thus gave $i _{\mathrm{max}} = N$. Its weight $(k + 1) \times f - i _{\mathrm{max}}$ is then 0, **so the code skips that edge term instead of reading past the end of the input.** (Clamping $i _{\mathrm{max}}$ to $N - 1$ instead, as `riptide` does, is equivalent for $f > 1$, but not for $f = 1$: the last output sample would then have $i _{\mathrm{min}} = i _{\mathrm{max}} = N - 1$, and would count that input sample twice. `riptide` never runs into this, since it requires $f > 1$.)
 
 </div>
 
