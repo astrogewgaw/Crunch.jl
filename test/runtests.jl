@@ -65,3 +65,9 @@ end
         end
     end
 end
+
+using Aqua
+
+@testset "Aqua" begin
+    Aqua.test_all(Crunch)
+end
