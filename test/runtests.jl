@@ -1,4 +1,5 @@
 using Crunch
+using TimeDomainData
 using Test
 using Random
 
@@ -41,5 +42,26 @@ end
     @test y ≈ reference(x, dsfactor)
 
     @test_throws ArgumentError crunch(x, 0.55) # strictly < 1
+
+    # `crunch!` accepts as many samples as `crunch` makes, even when rounding in
+    # N / f puts that one above the exact ⌊N / f⌋ (here 2400 against 2399).
+    f = 1 / (1e-3 * 240)
+    @test length(crunch(x, f)) == floor(Int, N / f) == 2400
+    @test crunch!(zeros(2400), x, f) == crunch(x, f)
     @test_throws ArgumentError crunch(x, N * 10) # excessive
+
+    @testset "TimeSeries" begin
+        ts = TimeSeries(x; tsamp=tsamp, tstart=60000.0, dm=26.8, fref=1500.0,
+                        info=ObservationInfo(source="PSR"))
+        for f in (10, 3.7)
+            y = crunch(ts, f)
+            @test y isa TimeSeries{Float64}
+            @test parent(y) == crunch(x, f)
+            @test sampletime(y) ≈ f * tsamp
+            @test (starttime(y), dm(y), reffreq(y), source(y)) == (60000.0, 26.8, 1500.0, "PSR")
+            buf = zeros(length(y))
+            z = crunch!(buf, ts, f)
+            @test z isa TimeSeries && parent(z) === buf && z == y
+        end
+    end
 end

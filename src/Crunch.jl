@@ -1,5 +1,7 @@
 module Crunch
 
+using TimeDomainData: TimeSeries, dm, info, reffreq, sampletime, starttime
+
 export crunch, crunch!
 
 """
@@ -17,7 +19,7 @@ function crunch!(y::AbstractVector, x::AbstractVector, f::Real)
     N = length(x)
     n = length(y)
     f > 1 || throw(ArgumentError("f = $f must be > 1."))
-    n ≤ fld(N, f) || throw(DimensionMismatch("y has $n samples, but at most $(floor(Int, N / f)) fit."))
+    n ≤ floor(Int, N / f) || throw(DimensionMismatch("y has $n samples, but at most $(floor(Int, N / f)) fit."))
     o = firstindex(x) # Offset from a 0-based input index to an index into x.
     for (k, j) ∈ zip(0:n-1, eachindex(y))
         δₗ = k * f
@@ -50,5 +52,24 @@ function crunch(x::AbstractVector, f::Real)
     y = zeros(float(eltype(x)), n)
     crunch!(y, x, f)
 end
+
+"""
+    crunch(ts::TimeSeries, f) -> TimeSeries
+
+Downsample the time series `ts` by the real factor `f`, as `crunch(x, f)`. The
+result starts at the same time and is sampled every `f * sampletime(ts)`, with
+the DM, reference frequency and header of `ts`.
+"""
+crunch(ts::TimeSeries, f::Real) = crunched(crunch(parent(ts), f), ts, f)
+
+"""
+    crunch!(y, ts::TimeSeries, f) -> TimeSeries
+
+In-place version of `crunch(ts, f)`: fills `y` and returns it wrapped as a
+`TimeSeries`.
+"""
+crunch!(y::AbstractVector, ts::TimeSeries, f::Real) = crunched(crunch!(y, parent(ts), f), ts, f)
+
+crunched(y, ts, f) = TimeSeries(y, f * sampletime(ts), starttime(ts), dm(ts), info(ts), reffreq(ts))
 
 end
