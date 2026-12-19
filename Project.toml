@@ -4,16 +4,16 @@ uuid = "81a52635-4f21-4c01-b249-9ab4117a60c1"
 authors = ["Ujjwal Panda <ujjwalpanda97@gmail.com>"]
 
 [deps]
-TimeDomainData = "05de5e89-5509-4d12-b219-f9b67abd371d"
+TimeDomainRadioData = "05de5e89-5509-4d12-b219-f9b67abd371d"
 
 [sources]
-TimeDomainData = {path = "../TimeDomainData"}
+TimeDomainRadioData = {path = "../TimeDomainRadioData"}
 
 [compat]
 Aqua = "0.8"
 Random = "1"
 Test = "1"
-TimeDomainData = "0.1"
+TimeDomainRadioData = "0.1"
 julia = "1.10"
 
 [extras]

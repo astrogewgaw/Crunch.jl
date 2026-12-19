@@ -1,6 +1,6 @@
 module Crunch
 
-using TimeDomainData: TimeSeries, dm, info, reffreq, sampletime, starttime
+using TimeDomainRadioData: TimeSeries, dm, info, reffreq, sampletime, starttime
 
 export crunch, crunch!
 

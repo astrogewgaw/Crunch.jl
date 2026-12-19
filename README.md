@@ -6,6 +6,10 @@
 ![License][license]
 ![GitHub Stars][stars]
 [![Gitmoji Badge][gitmoji_badge]][gitmoji]
+[![CI][ci_badge]][ci]
+[![Coverage][coverage_badge]][coverage]
+[![Code Style: Blue][blue_badge]][blue]
+[![Code Style: Runic][runic_badge]][runic]
 
 <br/>
 </div>
@@ -40,10 +44,10 @@ crunch!(y, x, 2.5)         # in place, into a vector of at most ⌊N / 2.5⌋ sa
 
 Each output sample is the sum of the input samples it covers, with the two at its edges weighted by how much of them falls inside it, so the total is conserved, up to the samples left over at the end. The factor must be greater than 1.
 
-A [**`TimeDomainData.jl`**][tdd] `TimeSeries` is downsampled in the same way, and keeps its metadata: the result starts at the same time, is sampled every `f * sampletime(ts)`, and has the same DM, reference frequency and header:
+A [**`TimeDomainRadioData.jl`**][tdd] `TimeSeries` is downsampled in the same way, and keeps its metadata: the result starts at the same time, is sampled every `f * sampletime(ts)`, and has the same DM, reference frequency and header:
 
 ```julia
-using Crunch, TimeDomainData
+using Crunch, TimeDomainRadioData
 
 ts′ = crunch(ts, 2.5)      # a TimeSeries
 crunch!(y, ts, 2.5)        # in place, returned as a TimeSeries
@@ -53,7 +57,15 @@ crunch!(y, ts, 2.5)        # in place, returned as a TimeSeries
 
 [gitmoji]: https://gitmoji.dev
 [riptide]: https://github.com/v-morello/riptide
-[tdd]: https://github.com/astrogewgaw/TimeDomainData.jl
+[tdd]: https://github.com/astrogewgaw/TimeDomainRadioData.jl
 [gitmoji_badge]: https://img.shields.io/badge/gitmoji-%20😜%20😍-FFDD67.svg?style=for-the-badge
 [stars]: https://img.shields.io/github/stars/astrogewgaw/Crunch.jl?style=for-the-badge
 [license]: https://img.shields.io/github/license/astrogewgaw/Crunch.jl?style=for-the-badge
+[ci]: https://github.com/astrogewgaw/Crunch.jl/actions/workflows/CI.yml
+[ci_badge]: https://img.shields.io/github/actions/workflow/status/astrogewgaw/Crunch.jl/CI.yml?branch=main&label=CI&style=for-the-badge
+[coverage]: https://codecov.io/gh/astrogewgaw/Crunch.jl
+[coverage_badge]: https://img.shields.io/codecov/c/github/astrogewgaw/Crunch.jl?style=for-the-badge
+[blue]: https://github.com/JuliaDiff/BlueStyle
+[blue_badge]: https://img.shields.io/badge/code%20style-blue-4495d1.svg?style=for-the-badge
+[runic]: https://github.com/fredrikekre/Runic.jl
+[runic_badge]: https://img.shields.io/badge/code_style-%E1%9A%B1%E1%9A%A2%E1%9A%BE%E1%9B%81%E1%9A%B2-black?style=for-the-badge
