@@ -11,7 +11,8 @@ Downsample `x` by the real factor `f > 1` into `y`, where `length(y) ≤ ⌊N / 
 
 With 0-based indices, the output sample `k` covers the input coordinates `[k f, (k + 1) f)`.
 The input sample `i` covers `[i, i + 1)`, so the output is the sum of the input samples
-`iₗ = ⌊k f⌋` through `iₕ = ⌊(k + 1) f⌋`, with the two edge samples weighted by how much of them
+`iₗ = ⌊k f⌋` through `iₕ = ⌊(k + 1) f⌋`, with the two edge samples weighted by how much of
+them
 falls inside the output sample. When `f` divides `N`, the last output sample has `iₕ = N`,
 which is past the end of `x`, so `iₕ` is clamped to `N - 1`, as in `riptide`.
 """
@@ -19,23 +20,27 @@ function crunch!(y::AbstractVector, x::AbstractVector, f::Real)
     N = length(x)
     n = length(y)
     f > 1 || throw(ArgumentError("f = $f must be > 1."))
-    n ≤ floor(Int, N / f) || throw(DimensionMismatch("y has $n samples, but at most $(floor(Int, N / f)) fit."))
-    o = firstindex(x) # Offset from a 0-based input index to an index into x.
-    for (k, j) ∈ zip(0:n-1, eachindex(y))
+    n ≤ floor(Int, N / f) || throw(
+        DimensionMismatch(
+            "y has $n samples, but at most $(floor(Int, N / f)) fit."
+        ),
+    )
+    o = firstindex(x)  # Offset from a 0-based input index to an index into x.
+    for (k, j) in zip(0:(n - 1), eachindex(y))
         δₗ = k * f
         δₕ = δₗ + f
         iₗ = floor(Int, δₗ)
         iₕ = min(floor(Int, δₕ), N - 1)
         wₗ = (iₗ + 1) - δₗ
         wₕ = δₕ - iₕ
-        Σ = wₗ * x[o+iₗ]
-        for i ∈ iₗ+1:iₕ-1
-            Σ += x[o+i]
+        Σ = wₗ * x[o + iₗ]
+        for i in (iₗ + 1):(iₕ - 1)
+            Σ += x[o + i]
         end
-        Σ += wₕ * x[o+iₕ]
+        Σ += wₕ * x[o + iₕ]
         y[j] = Σ
     end
-    y
+    return y
 end
 
 """
@@ -50,7 +55,7 @@ function crunch(x::AbstractVector, f::Real)
     1 < f ≤ N || throw(ArgumentError("f = $f ∉ (1, $N]."))
     n = floor(Int, N / f)
     y = zeros(float(eltype(x)), n)
-    crunch!(y, x, f)
+    return crunch!(y, x, f)
 end
 
 """
@@ -68,8 +73,14 @@ crunch(ts::TimeSeries, f::Real) = crunched(crunch(parent(ts), f), ts, f)
 In-place version of `crunch(ts, f)`: fills `y` and returns it wrapped as a
 `TimeSeries`.
 """
-crunch!(y::AbstractVector, ts::TimeSeries, f::Real) = crunched(crunch!(y, parent(ts), f), ts, f)
+function crunch!(y::AbstractVector, ts::TimeSeries, f::Real)
+    return crunched(crunch!(y, parent(ts), f), ts, f)
+end
 
-crunched(y, ts, f) = TimeSeries(y, f * sampletime(ts), starttime(ts), dm(ts), info(ts), reffreq(ts))
+function crunched(y, ts, f)
+    return TimeSeries(
+        y, f * sampletime(ts), starttime(ts), dm(ts), info(ts), reffreq(ts)
+    )
+end
 
 end
