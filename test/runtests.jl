@@ -46,6 +46,13 @@ end
 
     @test_throws ArgumentError crunch(x, 0.55)  # strictly < 1
 
+    # A factor of 1 copies the input, as in riptide.
+    @test crunch(x, 1) == crunch(x, 1.0) == x
+    @test crunch(x, 1) !== x
+    @test crunch!(zeros(5), x, 1) == x[1:5]
+    @test crunch(1:5, 1) isa Vector{Float64}
+    @test_throws ArgumentError crunch(x, NaN)
+
     # `crunch!` accepts as many samples as `crunch` makes, even when rounding in
     # N / f puts that one above the exact ⌊N / f⌋ (here 2400 against 2399).
     f = 1 / (1.0e-3 * 240)

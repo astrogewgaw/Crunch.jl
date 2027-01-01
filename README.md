@@ -42,7 +42,7 @@ y = crunch(x, 2.5)         # ⌊N / 2.5⌋ samples
 crunch!(y, x, 2.5)         # in place, into a vector of at most ⌊N / 2.5⌋ samples
 ```
 
-Each output sample is the sum of the input samples it covers, with the two at its edges weighted by how much of them falls inside it, so the total is conserved, up to the samples left over at the end. The factor must be greater than 1.
+Each output sample is the sum of the input samples it covers, with the two at its edges weighted by how much of them falls inside it, so the total is conserved, up to the samples left over at the end. The factor must be at least 1, and a factor of 1 copies the input.
 
 A [**`TimeDomainRadioData.jl`**][tdd] `TimeSeries` is downsampled in the same way, and keeps its metadata: the result starts at the same time, is sampled every `f * sampletime(ts)`, and has the same DM, reference frequency and header:
 
