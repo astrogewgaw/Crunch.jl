@@ -18,6 +18,7 @@ falls inside the output sample. When `f` divides `N`, the last output sample has
 which is past the end of `x`, so `iₕ` is clamped to `N - 1`, as in `riptide`.
 """
 function crunch!(y::AbstractVector, x::AbstractVector, f::Real)
+    f = Float64(f)  # k * f loses whole samples for large k in lower precision.
     N = length(x)
     n = length(y)
     f ≥ 1 || throw(ArgumentError("f = $f must be ≥ 1."))
@@ -53,6 +54,7 @@ sample is the (fractionally weighted) sum of the input samples it covers, so the
 conserved up to the samples left over at the end.
 """
 function crunch(x::AbstractVector, f::Real)
+    f = Float64(f)
     N = length(x)
     1 ≤ f ≤ N || throw(ArgumentError("f = $f ∉ [1, $N]."))
     n = floor(Int, N / f)

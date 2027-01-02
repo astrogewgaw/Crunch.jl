@@ -60,6 +60,10 @@ end
     @test crunch!(zeros(2400), x, f) == crunch(x, f)
     @test_throws ArgumentError crunch(x, N * 10)  # excessive
 
+    # A low-precision factor is as accurate as a Float64 one.
+    @test all(≈(Float64(3.7f0)), crunch(ones(10^6), 3.7f0))
+    @test all(==(2.5), crunch!(zeros(40_000), ones(10^5), Float16(2.5)))
+
     @testset "TimeSeries" begin
         ts = TimeSeries(
             x;
