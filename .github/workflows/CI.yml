@@ -34,6 +34,12 @@ jobs:
         with:
           version: ${{ matrix.version }}
       - uses: julia-actions/cache@v3
+      # TODO: Drop this, and [sources] in Project.toml, once TimeDomainRadioData is registered.
+      - name: Develop TimeDomainRadioData
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/astrogewgaw/TimeDomainRadioData.jl ../TimeDomainRadioData
+          julia --project=. -e 'using Pkg; Pkg.develop(path="../TimeDomainRadioData")'
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
       - uses: julia-actions/julia-processcoverage@v1
